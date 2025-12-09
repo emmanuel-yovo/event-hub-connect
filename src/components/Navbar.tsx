@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Calendar, Newspaper, Ticket, User } from "lucide-react";
 
@@ -41,10 +42,12 @@ const Navbar = () => {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <User className="w-4 h-4" />
-              Connexion
-            </Button>
+            <Link to="/auth">
+              <Button variant="ghost" size="sm" className="gap-2">
+                <User className="w-4 h-4" />
+                Connexion
+              </Button>
+            </Link>
             <Button variant="hero" size="sm">
               Créer un événement
             </Button>
@@ -75,10 +78,12 @@ const Navbar = () => {
                 </a>
               ))}
               <div className="flex flex-col gap-2 pt-4 border-t border-border">
-                <Button variant="ghost" className="justify-start gap-2">
-                  <User className="w-4 h-4" />
-                  Connexion
-                </Button>
+                <Link to="/auth" onClick={() => setIsOpen(false)}>
+                  <Button variant="ghost" className="justify-start gap-2 w-full">
+                    <User className="w-4 h-4" />
+                    Connexion
+                  </Button>
+                </Link>
                 <Button variant="hero">
                   Créer un événement
                 </Button>
