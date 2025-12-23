@@ -7,69 +7,12 @@ import {
   Calendar, 
   Newspaper, 
   Ticket, 
-  User, 
-  ChevronDown,
-  CreditCard,
-  QrCode,
-  Bell,
-  BarChart3,
-  Globe,
-  Shield,
-  Smartphone
+  User,
+  Sparkles
 } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-const features = [
-  {
-    icon: Ticket,
-    title: "Billetterie complète",
-    description: "Billets gratuits ou payants avec tarifs multiples",
-  },
-  {
-    icon: CreditCard,
-    title: "Paiements sécurisés",
-    description: "Intégration Stripe et PayPal",
-  },
-  {
-    icon: QrCode,
-    title: "Check-in mobile",
-    description: "Scannez les QR codes pour un accueil rapide",
-  },
-  {
-    icon: Bell,
-    title: "Notifications push",
-    description: "Informez vos participants instantanément",
-  },
-  {
-    icon: BarChart3,
-    title: "Analytics avancés",
-    description: "Tableaux de bord détaillés",
-  },
-  {
-    icon: Globe,
-    title: "Multi-événements",
-    description: "Gérez plusieurs événements simultanément",
-  },
-  {
-    icon: Shield,
-    title: "RGPD compliant",
-    description: "Protection des données",
-  },
-  {
-    icon: Smartphone,
-    title: "App mobile PWA",
-    description: "App installable sur tous les smartphones",
-  },
-];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [featuresOpen, setFeaturesOpen] = useState(false);
 
   const navLinks = [
     { name: "Événements", href: "#events", icon: Calendar },
@@ -104,35 +47,14 @@ const Navbar = () => {
               </a>
             ))}
             
-            {/* Features Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium outline-none">
-                <Ticket className="w-4 h-4" />
-                Fonctionnalités
-                <ChevronDown className="w-3 h-3" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent 
-                className="w-80 p-4 bg-card border border-border shadow-elevated z-50"
-                align="center"
-              >
-                <div className="grid grid-cols-1 gap-2">
-                  {features.map((feature, index) => (
-                    <DropdownMenuItem 
-                      key={index}
-                      className="flex items-start gap-3 p-3 rounded-lg cursor-pointer hover:bg-secondary/50 focus:bg-secondary/50"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center shrink-0">
-                        <feature.icon className="w-4 h-4 text-primary-foreground" />
-                      </div>
-                      <div>
-                        <p className="font-medium text-foreground text-sm">{feature.title}</p>
-                        <p className="text-xs text-muted-foreground">{feature.description}</p>
-                      </div>
-                    </DropdownMenuItem>
-                  ))}
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            {/* Features Link */}
+            <Link
+              to="/features"
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium"
+            >
+              <Sparkles className="w-4 h-4" />
+              Fonctionnalités
+            </Link>
           </div>
 
           {/* Desktop Auth Buttons */}
@@ -173,35 +95,15 @@ const Navbar = () => {
                 </a>
               ))}
               
-              {/* Mobile Features Accordion */}
-              <div>
-                <button
-                  onClick={() => setFeaturesOpen(!featuresOpen)}
-                  className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground transition-colors py-2"
-                >
-                  <div className="flex items-center gap-3">
-                    <Ticket className="w-5 h-5" />
-                    Fonctionnalités
-                  </div>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${featuresOpen ? 'rotate-180' : ''}`} />
-                </button>
-                
-                {featuresOpen && (
-                  <div className="mt-2 ml-8 space-y-2 animate-fade-in">
-                    {features.map((feature, index) => (
-                      <div key={index} className="flex items-start gap-3 p-2 rounded-lg">
-                        <div className="w-6 h-6 rounded-md bg-gradient-primary flex items-center justify-center shrink-0">
-                          <feature.icon className="w-3 h-3 text-primary-foreground" />
-                        </div>
-                        <div>
-                          <p className="font-medium text-foreground text-sm">{feature.title}</p>
-                          <p className="text-xs text-muted-foreground">{feature.description}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Mobile Features Link */}
+              <Link
+                to="/features"
+                className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors py-2"
+                onClick={() => setIsOpen(false)}
+              >
+                <Sparkles className="w-5 h-5" />
+                Fonctionnalités
+              </Link>
               
               <div className="flex flex-col gap-2 pt-4 border-t border-border">
                 <Link to="/auth" onClick={() => setIsOpen(false)}>
