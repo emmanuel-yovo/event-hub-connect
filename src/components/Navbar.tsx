@@ -106,20 +106,14 @@ const Navbar = () => {
             
             {/* Features Dropdown */}
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button 
-                  type="button"
-                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium outline-none"
-                >
-                  <Ticket className="w-4 h-4" />
-                  Fonctionnalités
-                  <ChevronDown className="w-3 h-3" />
-                </button>
+              <DropdownMenuTrigger className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium outline-none">
+                <Ticket className="w-4 h-4" />
+                Fonctionnalités
+                <ChevronDown className="w-3 h-3" />
               </DropdownMenuTrigger>
               <DropdownMenuContent 
                 className="w-80 p-4 bg-card border border-border shadow-elevated z-50"
                 align="center"
-                sideOffset={8}
               >
                 <div className="grid grid-cols-1 gap-2">
                   {features.map((feature, index) => (
