@@ -3,7 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import EventsSection from "@/components/EventsSection";
 import CategoriesSection from "@/components/CategoriesSection";
 import NewsSection from "@/components/NewsSection";
-import FeaturesSection from "@/components/FeaturesSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
@@ -16,7 +15,6 @@ const Index = () => {
         <EventsSection />
         <CategoriesSection />
         <NewsSection />
-        <FeaturesSection />
         <CTASection />
       </main>
       <Footer />
