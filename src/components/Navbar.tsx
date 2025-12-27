@@ -5,6 +5,7 @@ import { Menu, X, User } from "lucide-react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState<string | null>(null);
   const location = useLocation();
 
   const navLinks = [
@@ -16,8 +17,19 @@ const Navbar = () => {
   ];
 
   const isActive = (href: string) => {
-    if (href === "/") return location.pathname === "/";
+    if (href.startsWith("#")) {
+      return activeHash === href;
+    }
+    if (href === "/") return location.pathname === "/" && !activeHash;
     return location.pathname === href;
+  };
+
+  const handleNavClick = (href: string) => {
+    if (href.startsWith("#")) {
+      setActiveHash(href);
+    } else {
+      setActiveHash(null);
+    }
   };
 
   return (
@@ -43,6 +55,7 @@ const Navbar = () => {
                     <a
                       key={link.name}
                       href={link.href}
+                      onClick={() => handleNavClick(link.href)}
                       className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                         active
                           ? "bg-accent text-accent-foreground"
@@ -58,6 +71,7 @@ const Navbar = () => {
                   <Link
                     key={link.name}
                     to={link.href}
+                    onClick={() => handleNavClick(link.href)}
                     className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                       active
                         ? "bg-accent text-accent-foreground"
@@ -102,8 +116,15 @@ const Navbar = () => {
                     <a
                       key={link.name}
                       href={link.href}
-                      className="px-4 py-3 rounded-xl text-foreground hover:bg-secondary transition-colors font-medium"
-                      onClick={() => setIsOpen(false)}
+                      className={`px-4 py-3 rounded-xl transition-colors font-medium ${
+                        isActive(link.href)
+                          ? "bg-accent text-accent-foreground"
+                          : "text-foreground hover:bg-secondary"
+                      }`}
+                      onClick={() => {
+                        handleNavClick(link.href);
+                        setIsOpen(false);
+                      }}
                     >
                       {link.name}
                     </a>
@@ -119,7 +140,10 @@ const Navbar = () => {
                         ? "bg-accent text-accent-foreground"
                         : "text-foreground hover:bg-secondary"
                     }`}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => {
+                      handleNavClick(link.href);
+                      setIsOpen(false);
+                    }}
                   >
                     {link.name}
                   </Link>
