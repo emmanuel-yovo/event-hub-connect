@@ -1,79 +1,90 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { 
-  Menu, 
-  X, 
-  Calendar, 
-  Newspaper, 
-  Ticket, 
-  User,
-  Sparkles
-} from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
 
   const navLinks = [
-    { name: "Événements", href: "#events", icon: Calendar },
-    { name: "Actualités", href: "#news", icon: Newspaper },
-    { name: "Billetterie", href: "#tickets", icon: Ticket },
+    { name: "Accueil", href: "/" },
+    { name: "Événements", href: "#events" },
+    { name: "Catégories", href: "#categories" },
+    { name: "Localisation", href: "#location" },
+    { name: "À propos", href: "/about" },
   ];
 
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/30 group-hover:shadow-primary/50 transition-shadow">
-              <span className="text-primary-foreground font-display font-bold text-xl">E</span>
-            </div>
-            <span className="font-display font-bold text-xl text-foreground">
-              Event<span className="text-gradient">ify</span>
-            </span>
-          </a>
+  const isActive = (href: string) => {
+    if (href === "/") return location.pathname === "/";
+    return location.pathname === href;
+  };
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium"
-              >
-                <link.icon className="w-4 h-4" />
-                {link.name}
-              </a>
-            ))}
-            
-            {/* Features Link */}
-            <Link
-              to="/features"
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium"
-            >
-              <Sparkles className="w-4 h-4" />
-              Fonctionnalités
-            </Link>
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 py-4">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <span className="text-primary-foreground font-display font-bold text-2xl">E</span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation - Centered Pill */}
+          <div className="hidden md:flex items-center">
+            <div className="nav-pill rounded-full px-2 py-2 flex items-center gap-1">
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                const isExternal = link.href.startsWith("#");
+                
+                if (isExternal) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                        active
+                          ? "bg-accent text-accent-foreground"
+                          : "text-nav-foreground/80 hover:text-nav-foreground hover:bg-white/10"
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  );
+                }
+                
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                      active
+                        ? "bg-accent text-accent-foreground"
+                        : "text-nav-foreground/80 hover:text-nav-foreground hover:bg-white/10"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Desktop Auth Button */}
+          <div className="hidden md:flex items-center">
             <Link to="/auth">
-              <Button variant="ghost" size="sm" className="gap-2">
+              <Button variant="signup" size="default" className="gap-2">
+                Inscription
                 <User className="w-4 h-4" />
-                Connexion
               </Button>
             </Link>
-            <Button variant="hero" size="sm">
-              Créer un événement
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden p-2 text-foreground bg-card rounded-full shadow-soft"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -81,40 +92,47 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors py-2"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <link.icon className="w-5 h-5" />
-                  {link.name}
-                </a>
-              ))}
+          <div className="md:hidden mt-4 bg-card rounded-2xl shadow-elevated p-4 animate-fade-in">
+            <div className="flex flex-col gap-2">
+              {navLinks.map((link) => {
+                const isExternal = link.href.startsWith("#");
+                
+                if (isExternal) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      className="px-4 py-3 rounded-xl text-foreground hover:bg-secondary transition-colors font-medium"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.name}
+                    </a>
+                  );
+                }
+                
+                return (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className={`px-4 py-3 rounded-xl transition-colors font-medium ${
+                      isActive(link.href)
+                        ? "bg-accent text-accent-foreground"
+                        : "text-foreground hover:bg-secondary"
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
               
-              {/* Mobile Features Link */}
-              <Link
-                to="/features"
-                className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors py-2"
-                onClick={() => setIsOpen(false)}
-              >
-                <Sparkles className="w-5 h-5" />
-                Fonctionnalités
-              </Link>
-              
-              <div className="flex flex-col gap-2 pt-4 border-t border-border">
+              <div className="pt-4 border-t border-border mt-2">
                 <Link to="/auth" onClick={() => setIsOpen(false)}>
-                  <Button variant="ghost" className="justify-start gap-2 w-full">
+                  <Button variant="hero" className="w-full gap-2">
+                    Inscription
                     <User className="w-4 h-4" />
-                    Connexion
                   </Button>
                 </Link>
-                <Button variant="hero">
-                  Créer un événement
-                </Button>
               </div>
             </div>
           </div>
